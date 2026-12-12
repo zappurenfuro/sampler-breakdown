@@ -1,0 +1,33 @@
+{title} by {artist}
+Sampler breakdown by {credit}
+
+Listen to Four-bar loop/Preview.wav or put the other five WAVs on separate
+tracks at bar one. Use {bpm} BPM and 4/4. Mute Preview while mixing.
+Horns.wav is the chopped sample track. The stems are 48 kHz, 24-bit stereo
+before the final room effect and master processing.
+
+Map Sampler/A.wav, B.wav and C.wav to MIDI notes 36, 38 and 40. Turn off
+stretching and use gate mode. They already play at {speed} times original
+speed. Load Horns.mid and loop four bars. To hear the half-beat gap, shorten
+the third A to two beats and move the first B half a beat earlier.
+
+Edit Video project/settings.json to change the cut starts (seconds from
+source.wav), levels (dB), labels or closing handle. Keep a backup. Running
+rebuild.py replaces generated stems, pads, MIDI, mix and Sampler.mp4.
+
+To render, install FFmpeg with libx264 on PATH. From Video project, use
+Python 3.13 and a virtual environment.
+
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt
+    .venv\Scripts\python.exe rebuild.py
+
+On macOS and Linux use .venv/bin/python instead. To preview, run mix.py then
+film.py instead of rebuild.py. Listen to mix.wav and check sheet.jpg.
+
+Sample source
+{sample_title} by {sample_artist}, {source_range}
+{source_note}
+
+Space Grotesk and IBM Plex Mono are included under the SIL Open Font
+License. See the two OFL files in Video project.

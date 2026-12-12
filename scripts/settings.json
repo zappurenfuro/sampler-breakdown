@@ -1,0 +1,29 @@
+{
+  "cut_start_seconds": {
+    "A": 2.872,
+    "B": 0.862,
+    "C": 4.695
+  },
+  "track_gain_db": {
+    "Horns": 0,
+    "Kick": 0,
+    "Clap": 0,
+    "Hi-hat": 0,
+    "Bass": 0
+  },
+  "credit": "@zappu.ren",
+  "title": "One More Time",
+  "artist": "Daft Punk",
+  "sample_title": "More Spell on You",
+  "sample_artist": "Eddie Johns",
+  "source_range": "2:22–2:28",
+  "bpm": 122.88,
+  "speed": 0.92,
+  "bass_hz": [
+    49,
+    45.5,
+    55
+  ],
+  "instrument": "Horns",
+  "source_note": "Opening and sample excerpts and covers from the public demonstration by Mahesh (@_mnat_) at https://x.com/_mnat_/status/2131543256177750305. Timing and effects are reconstruction choices. Original recordings and artwork belong to their owners."
+}
