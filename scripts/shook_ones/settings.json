@@ -1,0 +1,20 @@
+{
+  "credit": "@zappu.ren",
+  "bpm": 94,
+  "piano_start": 2.859,
+  "rates": [
+    0.59315,
+    0.45205
+  ],
+  "string_start": 0.325,
+  "string_speed": 1.0124,
+  "drum_speed": 0.874,
+  "gain_db": {
+    "Piano": 0,
+    "Kick": 0,
+    "Snare": 0,
+    "Hat": 0,
+    "Bass": 0,
+    "Strings": 0
+  }
+}

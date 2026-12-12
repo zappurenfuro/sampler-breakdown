@@ -1,4 +1,4 @@
 interface:
   display_name: "Sampler Breakdown"
-  short_description: "Rebuild a sample-based song as a sampler video"
-  default_prompt: "Use $sampler-breakdown to recreate the One More Time breakdown with the @zappu.ren credit and editable project."
+  short_description: "Make concise, audio-matched sampler breakdowns"
+  default_prompt: "Use $sampler-breakdown to show how this beat was sampled, match the record and deliver clean and @zappu.ren cuts with an editable project."

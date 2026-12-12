@@ -109,28 +109,41 @@ def check(cfg):
         last = pos + d
 
 
-def export(root, folder, cfg, preview):
+def export(root, folder, cfg, preview, compact=False):
     def call(script, *extra):
         run(sys.executable, folder / script, *extra)
 
     call("mix.py")
     call("film.py")
-    shutil.copyfile(folder / "sheet.jpg", root / "Storyboard.jpg")
-    notes = (ASSETS / "project.txt").read_text(encoding="utf8").format(**cfg)
+    if compact:
+        from shook_ones.prepare import MEDIA, CODE as PRESET_CODE
+
+        files = (*MEDIA, *PRESET_CODE, "requirements.txt")
+        sheet = "proof.jpg"
+        notes_file = "shook-ones.txt"
+    else:
+        files = (*SOURCES, *CODE)
+        sheet = "sheet.jpg"
+        notes_file = "project.txt"
+    shutil.copyfile(folder / sheet, root / "Storyboard.jpg")
+    notes = (ASSETS / notes_file).read_text(encoding="utf8").format(**cfg)
     (root / "Read me.txt").write_text(notes, encoding="utf8")
     with zipfile.ZipFile(
         root / "Sampler Project.zip", "w", compression=zipfile.ZIP_DEFLATED
     ) as archive:
         items = [
             root / "Read me.txt",
-            *[folder / f for f in (*SOURCES, *CODE, *FONTS, "settings.json")],
+            *[folder / f for f in (*files, *FONTS, "settings.json")],
         ]
         for sub in ["Sampler", "Four-bar loop"]:
             items.extend(sorted((root / sub).glob("*")))
         for f in items:
             archive.write(f, Path("Sampler Project") / f.relative_to(root))
     if not preview:
-        call("film.py", "render")
+        if compact:
+            call("render.py", "--mixed")
+        else:
+            call("film.py", "render")
         run(sys.executable, HERE / "verify.py", root)
     print("Saved", root, flush=True)
 
@@ -140,6 +153,12 @@ def main():
     ap.add_argument(
         "--out", required=True, type=Path, help="A new or empty output directory"
     )
+    ap.add_argument(
+        "--preset",
+        choices=["one-more-time", "shook-ones"],
+        default="one-more-time",
+        help="Select the arrangement. Shook Ones uses local media.",
+    )
     group = ap.add_mutually_exclusive_group()
     group.add_argument(
         "--clip", type=Path, help="Local copy of the original 1080×1350 reference video"
@@ -147,7 +166,7 @@ def main():
     group.add_argument(
         "--inputs",
         type=Path,
-        help="Folder containing opening.wav, source.wav, covera.png, coverb.png and settings.json",
+        help="Prepared Video project or aligned media directory for this preset",
     )
     group.add_argument(
         "--demo",
@@ -170,6 +189,26 @@ def main():
         )
     if not args.preview and not all(shutil.which(k) for k in ("ffmpeg", "ffprobe")):
         raise SystemExit("Install FFmpeg and FFprobe and add them to PATH.")
+    if args.preset == "shook-ones":
+        if args.clip or args.demo:
+            ap.error("--clip and --demo apply only to one-more-time")
+        from shook_ones.prepare import prepare
+
+        with tempfile.TemporaryDirectory() as temp:
+            stage = Path(temp)
+            cfg = prepare(
+                args.inputs or ASSETS / "local" / "shook-ones", stage, args.credit
+            )
+            folder = root / "Video project"
+            shutil.copytree(stage, folder)
+        for name in FONTS:
+            shutil.copyfile(ASSETS / name, folder / name)
+        shutil.copyfile(HERE / "requirements.txt", folder / "requirements.txt")
+        (folder / "settings.json").write_text(
+            json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf8"
+        )
+        export(root, folder, cfg, args.preview, compact=True)
+        return
     cfg = json.loads(
         ((args.inputs or HERE) / "settings.json").read_text(encoding="utf-8-sig")
     )

@@ -1,0 +1,81 @@
+Mobb Deep • Shook Ones, Pt. II
+Sampler breakdown by {credit}
+
+Both cuts run 46 seconds at 94 BPM. The credit version ends on the handle.
+The clean version keeps the record spinning through the fade.
+
+00:00  Original instrumental
+00:03  Jessica, then one pass through pads A and B
+00:13  A single piano note turned into bass
+00:15  Dirty Feet and the drum pattern
+00:20  Kitty with the Bent Frame, then the strings with the drums
+00:26  Rebuilt beat, with the strings dropping out halfway through
+00:36  Original instrumental for the last four bars
+
+Play the reconstruction
+
+Four-bar loop has a preview and six stereo stems at 48 kHz, 24-bit. Set a
+4/4 session to 94 BPM. Line up the six stems at bar one and mute Preview.
+Strings play during the first two bars. These tracks are pre-master.
+
+Sampler contains processed pads and four MIDI tracks. Use separate sampler
+channels. Disable stretching. Gate the piano samples with MIDI note-off.
+
+Piano.mid     A.wav on note 36, B.wav on 38
+Bass.mid      C.wav rooted at note 30 with pitch tracking enabled
+Break.mid     Kick.wav on 36, Snare.wav on 38, Hat.wav on 42
+              Pickup.wav on 35, Offbeat.wav on 46
+Strings.mid   Strings.wav on 40
+
+A and B play the same Jessica phrase at different speeds. The slower version
+reaches fewer notes in one bar. C comes from slowing and filtering the
+first piano note. The bass stem also holds a low layer underneath.
+Use the stems for the processed mix and the MIDI to
+experiment with the pattern before EQ, saturation and mastering.
+
+Edit or render
+
+Unzip this project. Install FFmpeg with libx264 on PATH. From Video project,
+use Python 3.13 in a virtual environment.
+
+    python -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt
+    .venv\Scripts\python.exe render.py
+
+On macOS or Linux use .venv/bin/python. Edit credit in settings.json to
+change the handle in the tagged edition. Rebuilding updates both MP4s in
+the parent directory and regenerates audio and MIDI. Run mix.py alone to
+preview audio changes, then film.py for a contact sheet.
+
+The opening and closing bars are from the instrumental. The middle is
+a reconstruction using all three samples. It uses the instrumental for
+tone matching, short clicks, drum transients, pickups and kick decay.
+The rates, filtering and drum layers are choices for this edit. The six
+stems cover the reconstruction, not the original record. The MIDI parts
+give the pad pattern. Use the stems for exact velocities, bass layering,
+processing and timing.
+
+Recordings and sleeves
+
+Mobb Deep, Shook Ones, Pt. II (Instrumental)
+https://www.youtube.com/watch?v=Aeyx5aa7kLg
+Herbie Hancock, Jessica, Fat Albert Rotunda
+https://www.youtube.com/watch?v=NKGLsLd4jIY
+Daly-Wilson Big Band, Dirty Feet (drum loop excerpt)
+https://www.youtube.com/watch?v=euq550VJDXY
+https://music.apple.com/us/song/1512444828
+Quincy Jones, Kitty with the Bent Frame
+https://www.youtube.com/watch?v=kuqR6EuvPhI
+
+Production background
+
+Havoc on Song Exploder, episode 186
+https://songexploder.net/transcripts/mobb-deep-transcript.pdf
+Analysis of the piano and bass figures
+https://joebennett.net/wp-content/uploads/2022/07/SSRN-id4066926.pdf
+Sample credits
+https://musicbrainz.org/release/221e7ee4-5f3b-4e91-a99c-6efe3ba5bafd
+
+Recordings and cover artwork belong to their respective owners. No rights
+clearance is included. Space Grotesk and IBM Plex Mono are distributed
+with their SIL Open Font License files.
